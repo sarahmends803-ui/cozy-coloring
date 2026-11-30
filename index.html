@@ -251,6 +251,11 @@ body.set-collapsed .set-adv{display:none}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Finished Coloring button: always shows its words, in pink so it is easy to find */
+.acts #btnFinish{background:var(--pink);border-color:var(--pink2);width:auto;padding:0 14px;gap:7px;justify-content:center}
+.acts #btnFinish span:last-child{display:inline!important;white-space:nowrap}
+.acts #btnFinish:hover{background:var(--pink2)}
+@media(max-width:560px){.acts #btnFinish span:last-child{display:none!important}.acts #btnFinish{padding:0;min-width:42px}}
 
 </style></head>
 <body>
@@ -316,10 +321,10 @@ body.set-collapsed .set-adv{display:none}
     </div>
     <div class="warn" id="memWarn" hidden>Your browser is not allowing permanent storage here, so your library will disappear when this tab closes. Use the backup below to keep it.</div>
 
-    <div class="sechead"><div><h2 id="hPics">Uploaded Pictures</h2><p>Your original pictures, exactly as you added them. They stay here until you press I'm Finished.</p></div></div>
+    <div class="sechead"><div><h2 id="hPics">Uploaded Pictures</h2><p>Your original pictures, exactly as you added them. They stay here until you press Finished Coloring.</p></div></div>
     <div class="grid" id="picGrid" aria-labelledby="hPics"></div>
 
-    <div class="sechead"><div><h2 id="hDone">Finished Coloring Pages</h2><p>Press I'm Finished in the studio to add a page here.</p></div></div>
+    <div class="sechead"><div><h2 id="hDone">Finished Coloring Pages</h2><p>Press Finished Coloring in the studio to add a page here.</p></div></div>
     <div class="grid" id="doneGrid" aria-labelledby="hDone"></div>
 
     <div class="sechead"><div><h2 id="hWip">Unfinished Projects</h2><p>Your progress saves by itself. Pick up where you left off.</p></div></div>
@@ -346,7 +351,7 @@ body.set-collapsed .set-adv{display:none}
         <div class="acts">
           <button class="icon-btn" id="btnFavPage" type="button" aria-pressed="false" aria-label="Favorite this page" title="Favorite this page"><span data-ic="heart" data-size="20"></span></button>
           <button class="icon-btn" id="btnSave" type="button" title="Save Progress"><span data-ic="check" data-size="20"></span><span>Save</span></button>
-          <button class="icon-btn" id="btnFinish" type="button" title="I'm Finished"><span data-ic="sparkle" data-size="20"></span><span>Finished</span></button>
+          <button class="icon-btn" id="btnFinish" type="button" title="Finished Coloring" aria-label="Finished Coloring"><span data-ic="sparkle" data-size="20"></span><span>Finished Coloring</span></button>
           <button class="icon-btn" id="btnDownload" type="button" title="Download picture"><span data-ic="download" data-size="20"></span><span>Download</span></button>
           <button class="icon-btn" id="btnNew" type="button" title="Start New"><span data-ic="newpage" data-size="20"></span><span>New</span></button>
         </div>
@@ -1507,6 +1512,7 @@ async function finishProject(){
       ok=!!(q&&q.status==='finished'&&q.finalBlob&&q.finalBlob.size>0&&q.paintBlob&&pic&&pic.blob&&pic.blob.size>0);
     }catch(e){ok=false}
     if(!ok){S.status=prevStatus;S.finalBlob=prevFinal;S.dirty=true;setSaveState('error');toast("Couldn't save the finished page, so your picture was left where it is. Try again.");return}
+    toast('Your coloring page has been completed!');
     const r=await ask({title:'Page finished!',text:'It moved to Finished Coloring Pages in My Library. Your original picture is kept safe.',buttons:[{label:'Download my picture',value:'dl',cls:'blue'},{label:'Open My Library',value:'lib',cls:'lav'},{label:'Keep coloring',value:'stay'}]});
     if(r==='dl')await saveFile(blob,safeName(nameEl.value,'my-coloring')+'.png');
     else if(r==='lib')showView('library');
@@ -1733,7 +1739,7 @@ async function renderLibrary(){
     main:{label:'Continue Coloring',fn:()=>openProject(q.id)},
     more:[{label:'Download',cls:'blue',fn:()=>downloadProject(q)},{label:'Rename',fn:ren(q)},{label:'Delete',fn:del(q)}]});
   const done=prjs.filter(q=>q.status==='finished'),wip=prjs.filter(q=>q.status!=='finished');
-  if(!done.length)dg.appendChild(emptyBox("No finished pages yet. Press I'm Finished in the studio when a page is done."));
+  if(!done.length)dg.appendChild(emptyBox("No finished pages yet. Press Finished Coloring in the studio when a page is done."));
   done.forEach(q=>dg.appendChild(doneCard(q)));
   if(!wip.length)wg.appendChild(emptyBox('No unfinished projects. Your coloring progress saves automatically and shows up here.'));
   wip.forEach(q=>wg.appendChild(wipCard(q)));

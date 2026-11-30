@@ -24,3 +24,7 @@ WHAT'S NEW (Edge-to-edge brush + Smart Library)
 - When you press I'm Finished, the colored page moves from Uploaded Pictures to Finished Coloring Pages by itself. Your original picture is kept safely, and it is only moved after the finished page is saved and checked.
 - Finished pages have a new "Color again" button for a fresh copy. If you delete a finished page, the original picture returns to Uploaded Pictures.
 - Pages you finished before this update move automatically too.
+
+WHAT'S NEW (Finished Coloring button)
+- The pink "Finished Coloring" button in the Studio top bar marks your page as complete. You will see "Your coloring page has been completed!"
+- Works for your uploaded pictures and for the built-in coloring pages.
